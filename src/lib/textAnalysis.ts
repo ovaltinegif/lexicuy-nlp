@@ -7,12 +7,12 @@ export interface TextStats {
   paragraphs: number;
   avgWordLength: number;
   avgSentenceLength: number;
-  readingTime: number; // in minutes
-  speakingTime: number; // in minutes
-  readabilityScore: number; // Flesch Reading Ease
+  readingTime: number;
+  speakingTime: number;
+  readabilityScore: number;
   readabilityGrade: string;
   uniqueWords: number;
-  lexicalDensity: number; // percentage of unique words
+  lexicalDensity: number;
 }
 
 export interface WordFrequency {
@@ -80,37 +80,14 @@ const STOP_WORDS = new Set([
   "which",
   "who",
   "whom",
-  "this",
-  "that",
   "am",
-  "is",
-  "are",
-  "was",
-  "were",
   "being",
-  "been",
-  "have",
-  "has",
   "having",
-  "do",
-  "does",
   "doing",
-  "a",
-  "an",
-  "the",
-  "and",
-  "but",
   "if",
-  "or",
   "because",
-  "as",
   "until",
   "while",
-  "of",
-  "at",
-  "by",
-  "for",
-  "with",
   "about",
   "against",
   "between",
@@ -121,13 +98,9 @@ const STOP_WORDS = new Set([
   "after",
   "above",
   "below",
-  "to",
-  "from",
   "up",
   "down",
-  "in",
   "out",
-  "on",
   "off",
   "over",
   "under",
@@ -188,15 +161,15 @@ export function analyzeText(text: string): TextStats {
   const characters = text.length;
   const charactersNoSpaces = text.replace(/\s/g, "").length;
 
-  // Word counting - split by whitespace and filter empty strings
+  // Word counting
   const words = text.split(/\s+/).filter((word) => word.length > 0);
   const wordCount = words.length;
 
-  // Sentence counting - split by sentence-ending punctuation
+  // Sentence counting
   const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
   const sentenceCount = Math.max(sentences.length, 1);
 
-  // Paragraph counting - split by double newlines or single newlines with content
+  // Paragraph counting
   const paragraphs = text.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
   const paragraphCount = Math.max(paragraphs.length, 1);
 
@@ -208,17 +181,16 @@ export function analyzeText(text: string): TextStats {
   const avgWordLength = wordCount > 0 ? totalWordLength / wordCount : 0;
   const avgSentenceLength = wordCount / sentenceCount;
 
-  // Reading time (average 200-250 words per minute)
+  // Reading time (225 words per minute)
   const readingTime = wordCount / 225;
 
-  // Speaking time (average 125-150 words per minute)
+  // Speaking time (137 words per minute)
   const speakingTime = wordCount / 137;
 
   // Syllable counting for readability
   const syllableCount = countSyllables(text);
 
   // Flesch Reading Ease Score
-  // Formula: 206.835 - 1.015 × (words/sentences) - 84.6 × (syllables/words)
   const readabilityScore =
     wordCount > 0
       ? Math.max(
@@ -275,11 +247,9 @@ function countWordSyllables(word: string): number {
   word = word.toLowerCase().replace(/[^a-z]/g, "");
   if (word.length <= 3) return 1;
 
-  // Remove silent e at end
   word = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "");
   word = word.replace(/^y/, "");
 
-  // Count vowel groups
   const matches = word.match(/[aeiouy]{1,2}/g);
   return matches ? matches.length : 1;
 }
@@ -322,7 +292,7 @@ export function getTopKeywords(
     .slice(0, count);
 }
 
-// Sentiment-related word lists for basic client-side analysis
+// Basic sentiment word lists
 const POSITIVE_WORDS = new Set([
   "good",
   "great",

@@ -6,7 +6,7 @@ import {
   TextStats,
   WordFrequency,
   BasicSentiment,
-} from "@/lib/textAnalysis";
+} from "../lib/textAnalysis";
 
 export interface TextAnalysisResult {
   stats: TextStats;
