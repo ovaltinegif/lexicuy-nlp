@@ -1,65 +1,98 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen p-8 md:p-12">
+      {/* Header - langsung di atas background gelap */}
+      <div className="mb-12 text-center">
+        <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl font-bold mb-4 text-cream-50">
+          Lexicuy
+        </h1>
+        <p className="text-wine-200 text-xl">NLP Text Analysis Toolkit</p>
+      </div>
+
+      {/* Main Content Area - White Box */}
+      <div className="max-w-4xl mx-auto">
+        <div className="glass-card rounded-3xl p-8 mb-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-wine-900 mb-4">
+            Glass Card on Dark Background
+          </h2>
+          <p className="text-wine-700 mb-4">
+            Ini contoh content di dalam white/cream box. Text jadi gelap karena
+            background-nya terang. Looking elegant! 🍷
+          </p>
+
+          {/* Sample Input Area */}
+          <textarea
+            placeholder="Enter your text here to analyze..."
+            className="w-full h-32 p-4 bg-wine-50/50 border border-wine-200 rounded-xl text-wine-900 placeholder:text-wine-400 focus:border-wine-500 focus:ring-2 focus:ring-wine-200 transition-all resize-none"
+          />
+        </div>
+
+        {/* Stat Cards Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="stat-card glass-card rounded-2xl p-4">
+            <p className="text-3xl font-bold text-wine-900 font-[family-name:var(--font-display)]">
+              1,234
+            </p>
+            <p className="text-sm text-wine-600">Words</p>
+          </div>
+          <div className="stat-card glass-card rounded-2xl p-4">
+            <p className="text-3xl font-bold text-wine-900 font-[family-name:var(--font-display)]">
+              52
+            </p>
+            <p className="text-sm text-wine-600">Sentences</p>
+          </div>
+          <div className="stat-card glass-card rounded-2xl p-4">
+            <p className="text-3xl font-bold text-wine-900 font-[family-name:var(--font-display)]">
+              5.2
+            </p>
+            <p className="text-sm text-wine-600">Min Read</p>
+          </div>
+          <div className="stat-card glass-card rounded-2xl p-4">
+            <p className="text-3xl font-bold text-green-600 font-[family-name:var(--font-display)]">
+              78%
+            </p>
+            <p className="text-sm text-wine-600">Positive</p>
+          </div>
+        </div>
+
+        {/* Another Glass Card */}
+        <div className="glass-card rounded-3xl p-8">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-wine-900 mb-4">
+            Color Reference
+          </h2>
+
+          {/* Wine palette */}
+          <p className="text-sm text-wine-600 mb-2">
+            Wine Palette (for reference):
+          </p>
+          <div className="flex gap-1 mb-6">
+            {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(
+              (shade) => (
+                <div
+                  key={shade}
+                  className={`w-8 h-8 rounded bg-wine-${shade}`}
+                  title={`wine-${shade}`}
+                />
+              )
+            )}
+          </div>
+
+          {/* Text di luar box */}
+          <p className="text-wine-700">
+            <strong>Inside card:</strong> Dark wine text on light background
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Footer text - langsung di background gelap */}
+      <footer className="mt-12 text-center">
+        <p className="text-wine-300 text-sm">
+          Text langsung di atas dark background — warna cream/light wine
+        </p>
+        <p className="text-cream-100 text-sm mt-1">
+          Made with ♥ for the NLP community
+        </p>
+      </footer>
+    </main>
   );
 }
